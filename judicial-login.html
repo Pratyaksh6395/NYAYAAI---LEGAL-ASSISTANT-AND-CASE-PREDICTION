@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaAI - Judicial Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #0f172a; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .login-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 30px; width: 100%; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card shadow-lg">
+        <h3 class="text-center text-info fw-bold mb-1">⚖️ Judicial Portal</h3>
+        <p class="text-center text-muted mb-4">Authorized Personnel Only</p>
+        
+        <form id="judgeLoginForm">
+            <div class="mb-3">
+                <label class="form-label">Judicial ID / Username</label>
+                <input type="text" id="judgeId" class="form-control bg-dark text-white border-secondary" placeholder="e.g. JUDGE-MRT-01" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-control bg-dark text-white border-secondary" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-info w-100 fw-bold mt-2">Login to Dashboard</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('judgeLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const judgeId = document.getElementById('judgeId').value;
+            const password = document.getElementById('password').value;
+
+            // Simple Auth Logic (Aap ise MongoDB backend credentials se bhi replace kar sakte ho)
+            if (judgeId === "admin" && password === "judge123") {
+                sessionStorage.setItem("isJudgeLoggedIn", "true");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("❌ Invalid Judicial Credentials!");
+            }
+        });
+    </script>
+</body>
+</html>

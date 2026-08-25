@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaAI Judiciary Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #d94e2b;
+            --sidebar-bg: #fff5f2;
+            --card-border: #f3e5e0;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            background-color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+        }
+
+        /* Top Header */
+        .header-nav {
+            background: #ffffff;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 12px 30px;
+        }
+        .header-title {
+            color: #0b3b60;
+            font-weight: 800;
+            font-size: 1.6rem;
+            margin: 0;
+        }
+        .header-subtitle {
+            color: #64748b;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        /* Sidebar Profile */
+        .sidebar-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .avatar-circle {
+            width: 70px;
+            height: 70px;
+            background-color: #be3218;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 auto 12px;
+        }
+        .nav-sidebar .nav-link {
+            color: #334155;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-sidebar .nav-link.active {
+            background-color: #c93b21;
+            color: white;
+        }
+        .nav-sidebar .nav-link:hover:not(.active) {
+            background-color: #f1f5f9;
+        }
+
+        /* Main Content & Case Cards */
+        .section-heading {
+            color: #c93b21;
+            font-weight: 700;
+            border-bottom: 2px solid #c93b21;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+        }
+
+        .case-card {
+            background: #fffcfb;
+            border: 1px solid #f2e2dc;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .badge-small-claim {
+            background-color: #be3218;
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .filing-date {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .case-title {
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .legal-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin: 18px 0;
+        }
+
+        .btn-approve {
+            background-color: #22c55e;
+            color: white;
+            font-weight: 700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+        .btn-approve:hover { background-color: #16a34a; color: white; }
+
+        .btn-hearing {
+            background-color: #475569;
+            color: white;
+            font-weight: 700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+        .btn-hearing:hover { background-color: #334155; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header-nav d-flex align-items-center gap-3">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Emblem" height="50">
+        <div>
+            <h1 class="header-title">NyayaAI Judiciary Dashboard</h1>
+            <div class="header-subtitle">High-Speed Dispute Resolution System | Digital India</div>
+        </div>
+    </header>
+
+    <div class="container-fluid px-4 py-4">
+        <div class="row g-4">
+            
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2">
+                <div class="sidebar-card text-center pt-4 mb-3">
+                    <div class="avatar-circle">JM</div>
+                    <h6 class="fw-bold m-0 text-dark">Hon'ble Judge Mittal</h6>
+                    <small class="text-muted d-block mb-3">Service ID: J-MRT-2026</small>
+
+                    <div class="nav flex-column nav-sidebar text-start border-top">
+                        <a href="#" class="nav-link active"><i class="fa-solid fa-gavel"></i> AI Verdict Proposals</a>
+                        <a href="#" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i> Past Judgements</a>
+                        <a href="index.html" class="nav-link"><i class="fa-solid fa-users"></i> Public Portal View</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9 col-lg-10">
+                <h3 class="section-heading">Pending AI Analysis / विचारधीन मामले</h3>
+
+                <!-- Dynamic Container -->
+                <div id="casesContainer">
+                    <div class="text-center py-5 text-muted">
+                        <div class="spinner-border text-danger mb-2" role="status"></div>
+                        <p>Loading registered cases from NyayaAI Server...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        async function fetchDashboardCases() {
+            try {
+                const response = await fetch('http://localhost:5000/api/cases/all');
+                const data = await response.json();
+
+                const container = document.getElementById('casesContainer');
+
+                if (data.success && data.cases.length > 0) {
+                    container.innerHTML = data.cases.map(item => `
+                        <div class="case-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge-small-claim">${(item.category || 'CASE').toUpperCase()}</span>
+                                <span class="filing-date">Filing Date: ${new Date(item.createdAt || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                            </div>
+
+                            <h4 class="case-title">Case #${item.caseId}: ${item.category || 'General Complaint'}</h4>
+                            <div class="mt-2 text-secondary">
+                                <div><strong>Petitioner:</strong> ${item.fullName} (${item.mobile})</div>
+                                <div><strong>Incident Description:</strong> ${item.description}</div>
+                            </div>
+
+                            <div class="legal-box">
+                                <div class="fw-bold text-success mb-1">🤖 NyayaAI Legal Suggestion:</div>
+                                <div>Detected match with relevant law sections. <strong>Proposed Action:</strong> Immediate Notice & Action based on verified evidence.</div>
+                                <div class="mt-1"><small class="text-muted">Current Status: <strong>${item.status || 'Under Review / जांच में'}</strong></small></div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-approve flex-fill" onclick="updateStatus('${item.caseId}', 'Approved & Verdict Passed')">
+                                    <i class="fa-solid fa-pen-nib me-1"></i> APPROVE VERDICT
+                                </button>
+                                <button class="btn btn-hearing flex-fill" onclick="updateStatus('${item.caseId}', 'Call For Hearing')">
+                                    <i class="fa-solid fa-video me-1"></i> CALL FOR HEARING
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `<div class="card p-5 text-center text-muted">No pending cases found in MongoDB Atlas.</div>`;
+                }
+            } catch (error) {
+                console.error("Error fetching cases:", error);
+                document.getElementById('casesContainer').innerHTML = 
+                    `<div class="alert alert-danger">Failed to connect with Backend server at http://localhost:5000</div>`;
+            }
+        }
+
+        async function updateStatus(caseId, newStatus) {
+            try {
+                const response = await fetch('http://localhost:5000/api/cases/update-status', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ caseId: caseId, status: newStatus })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert(`⚖️ Action Recorded!\nCase ID: ${caseId}\nNew Status: ${newStatus}`);
+                    fetchDashboardCases();
+                } else {
+                    alert("Failed to update case status.");
+                }
+            } catch (err) {
+                console.error("Update status error:", err);
+            }
+        }
+
+        fetchDashboardCases();
+    </script>
+</body>
+</html>

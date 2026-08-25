@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NyayaAI Unified Portal - Meerut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: #f0f2f5 url('https://www.transparenttextures.com/patterns/cubes.png');
+            font-family: 'Poppins', sans-serif;
+        }
+        .login-card {
+            background: white; padding: 40px; border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            width: 420px; text-align: center;
+            border-top: 6px solid #003366; /* Deep Govt Blue */
+            position: relative;
+        }
+        .emblem-top { height: 80px; margin-bottom: 15px; }
+        .gov-heading { color: #003366; font-size: 22px; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; }
+        .gov-subheading { color: #666; font-size: 13px; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        
+        /* Role Selection Tabs */
+        .role-selector { display: flex; background: #f8f9fa; padding: 5px; border-radius: 6px; margin-bottom: 25px; border: 1px solid #ddd; }
+        .role-btn { flex: 1; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 14px; transition: 0.3s; color: #555; background: none; }
+        .role-btn.active-citizen { background: #003366; color: white; }
+        .role-btn.active-judge { background: #d32f2f; color: white; }
+
+        /* Input Fields */
+        .input-box { text-align: left; margin-bottom: 20px; }
+        .input-box label { display: block; font-size: 12px; font-weight: bold; color: #444; margin-bottom: 5px; }
+        .input-box input {
+            width: 100%; padding: 12px 15px; border: 1px solid #ccc;
+            border-radius: 4px; font-size: 14px; outline: none; transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .input-box input:focus { border-color: #ff9933; box-shadow: 0 0 5px rgba(255,153,51,0.3); }
+
+        .submit-login {
+            width: 100%; padding: 15px; border: none; border-radius: 4px;
+            font-weight: bold; font-size: 16px; cursor: pointer; color: white;
+            transition: 0.3s; background: #003366; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .submit-login:hover { opacity: 0.9; transform: translateY(-1px); }
+        
+        #errorMsg { color: #d32f2f; font-size: 13px; margin-top: 15px; display: none; font-weight: 600; }
+        .footer-branding { margin-top: 30px; display: flex; justify-content: center; gap: 20px; opacity: 0.7; }
+        .footer-branding img { height: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" class="emblem-top" alt="Emblem">
+        <div class="gov-heading">न्यायAI (NyayaAI)</div>
+        <div class="gov-subheading">Integrated Judicial Portal | Meerut District Court</div>
+
+        <div class="role-selector">
+            <button id="citizenTab" class="role-btn active-citizen" onclick="toggleRole('citizen')">
+                <i class="fa-solid fa-user"></i> Citizen / नागरिक
+            </button>
+            <button id="judgeTab" class="role-btn" onclick="toggleRole('judge')">
+                <i class="fa-solid fa-gavel"></i> Judge / न्यायाधीश
+            </button>
+        </div>
+
+        <div class="input-box">
+            <label id="idLabel">AADHAAR / USER ID (आधार नंबर)</label>
+            <input type="text" id="userInput" placeholder="Enter your ID">
+        </div>
+        <div class="input-box">
+            <label>SECURE PASSWORD (पासवर्ड)</label>
+            <input type="password" id="passInput" placeholder="••••••••">
+        </div>
+
+        <button class="submit-login" id="mainActionBtn" onclick="processLogin()">
+            LOGIN TO SYSTEM / लॉगिन करें
+        </button>
+
+        <p id="errorMsg">Invalid Credentials! Access Denied.</p>
+
+        <div class="footer-branding">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/95/Digital_India_logo.svg/1200px-Digital_India_logo.svg.png" alt="Digital India">
+            <img src="https://upload.wikimedia.org/wikipedia/en/2/23/Supreme_Court_of_India_Seal.png" alt="Supreme Court">
+        </div>
+        
+        <p style="font-size: 10px; color: #888; margin-top: 20px;">
+            Designed & Hosted by NIC | Ministry of Law & Justice, Govt of India
+        </p>
+    </div>
+
+    <script>
+        let currentRole = 'citizen';
+
+        function toggleRole(role) {
+            currentRole = role;
+            const cTab = document.getElementById('citizenTab');
+            const jTab = document.getElementById('judgeTab');
+            const btn = document.getElementById('mainActionBtn');
+            const label = document.getElementById('idLabel');
+
+            if(role === 'citizen') {
+                cTab.className = 'role-btn active-citizen';
+                jTab.className = 'role-btn';
+                btn.style.background = '#003366';
+                label.innerText = "AADHAAR / USER ID (आधार नंबर)";
+            } else {
+                jTab.className = 'role-btn active-judge';
+                cTab.className = 'role-btn';
+                btn.style.background = '#d32f2f';
+                label.innerText = "JUDICIAL SERVICE ID (सेवा आईडी)";
+            }
+        }
+
+        function processLogin() {
+            const u = document.getElementById('userInput').value;
+            const p = document.getElementById('passInput').value;
+            const err = document.getElementById('errorMsg');
+
+            if(currentRole === 'citizen') {
+                // Citizen Login: 1234 / 1234
+                if(u === '1234' && p === '1234') { window.location.href = 'index.html'; }
+                else { err.style.display = 'block'; }
+            } else {
+                // Judge Login: ADMIN / 1234
+                if (u === 'ADMIN' && p === '1234') { window.location.href = 'judiciary.html'; }
+                else { err.style.display = 'block'; }
+            }
+        }
+    </script>
+</body>
+</html>

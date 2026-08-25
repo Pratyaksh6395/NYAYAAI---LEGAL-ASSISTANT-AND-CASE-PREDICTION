@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaAI | Public Portal - Meerut</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .main-container { display: flex; align-items: flex-start; justify-content: center; padding-top: 20px; }
+        .content-body { max-width: 850px; margin-left: 20px; flex: 1; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 15px; }
+        .form-group label { font-size: 13px; font-weight: 600; color: var(--primary); }
+        .lang-sub { font-size: 11px; color: #666; font-weight: normal; display: block; }
+        .emblem-main { height: 75px; width: auto; object-fit: contain; }
+        .sc-seal { height: 65px; width: auto; margin-left: auto; object-fit: contain; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="taskbar">
+        <div style="color:var(--gov-orange); font-weight:600; font-size: 1.1rem;">
+            <i class="fa-solid fa-scale-balanced"></i> न्यायAI (NyayaAI) Meerut
+        </div>
+        <div class="taskbar-links">
+            <span id="liveClock" style="margin-right:20px; font-family: monospace; font-size: 13px;"></span>
+            <a href="login.html" style="background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px;">
+                <i class="fa-solid fa-power-off"></i> Logout / लॉगआउट
+            </a>
+        </div>
+    </nav>
+
+    <header>
+        <img src="logo.jpg" class="emblem-main" alt="NyayaAI Official Logo">
+        
+        <div class="title-box">
+            <h1 style="color:var(--primary); font-size: 24px;">Digital Legal Assistant / डिजिटल कानूनी सहायक</h1>
+            <p style="color:#666; font-size: 13px;">District Court Meerut Initiative | मेरठ जिला न्यायालय की पहल</p>
+        </div>
+        
+        <img src="https://upload.wikimedia.org/wikipedia/en/2/23/Supreme_Court_of_India_Seal.png" class="sc-seal" alt="SC Logo">
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://ui-avatars.com/api/?name=Pratyaksh+Mittal&background=003366&color=fff" alt="User">
+                <h3 style="margin-top:10px; font-size: 16px;">Pratyaksh Mittal</h3>
+                <p style="font-size: 11px; color: #888;">Verified ID: MRT-2026-X</p>
+            </div>
+            <ul>
+                <li class="nav-item active" onclick="switchSection('new-case', this)">
+                    <i class="fa-solid fa-file-signature"></i> New Case / नया मामला
+                </li>
+                <li class="nav-item" onclick="switchSection('track-status', this)">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Track Status / स्थिति जांचें
+                </li>
+                <li class="nav-item" onclick="switchSection('ai-advice', this)">
+                    <i class="fa-solid fa-robot"></i> AI Legal Help / एआई मदद
+                </li>
+            </ul>
+        </nav>
+
+        <main class="content-body">
+            
+            <!-- SECTION 1: NEW CASE FORM -->
+            <section id="new-case" class="content-section">
+                <h2 style="color:var(--primary); margin-bottom: 25px; border-bottom: 3px solid var(--gov-orange); padding-bottom: 10px;">
+                    <i class="fa-solid fa-id-card"></i> Case Registration / नया मामला दर्ज करें
+                </h2>
+                
+                <form id="caseForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name / पूरा नाम <span class="lang-sub">(As per Identity Proof)</span></label>
+                            <input type="text" id="fullName" placeholder="e.g. Pratyaksh Mittal" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number / मोबाइल नंबर <span class="lang-sub">(Aadhaar linked)</span></label>
+                            <input type="tel" id="mobile" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="idType">Identity Proof Type / पहचान पत्र का प्रकार</label>
+                            <select id="idType" style="height: 45px; border: 1px solid #ccc; border-radius: 6px; padding: 0 10px;">
+                                <option value="Aadhaar Card">Aadhaar Card / आधार कार्ड</option>
+                                <option value="PAN Card">PAN Card / पैन कार्ड</option>
+                                <option value="Voter ID">Voter ID / वोटर आईडी</option>
+                                <option value="Driving License">Driving License / ड्राइविंग लाइसेंस</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload ID Proof / पहचान पत्र अपलोड करें</label>
+                            <input type="file" style="padding: 7px; background: #f9f9f9; border: 1px dashed #bbb;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Case Category / मामले की श्रेणी</label>
+                            <select id="category" style="height: 45px; border: 1px solid #ccc; border-radius: 6px; padding: 0 10px;">
+                                <option value="Traffic Dispute">Traffic Dispute / ट्रैफिक विवाद</option>
+                                <option value="Noise Complaint">Noise Complaint / शोर की शिकायत</option>
+                                <option value="Consumer Grievance">Consumer Grievance / उपभोक्ता शिकायत</option>
+                                <option value="Cyber Crime">Cyber Crime / साइबर अपराध</option>
+                                <option value="Property Matter">Property Matter / संपत्ति मामला</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Incident Location / घटना का स्थान</label>
+                            <input type="text" value="Meerut, Uttar Pradesh" readonly style="background:#eee;">
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="description">Detailed Case Description / मामले का विस्तृत विवरण</label>
+                            <textarea id="description" rows="5" placeholder="घटना का पूरा विवरण विस्तार से यहाँ लिखें... (Write details here)" required></textarea>
+                        </div>
+                    </div>
+
+                    <div style="margin: 15px 0; display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                        <input type="checkbox" id="termsCheck" style="width: auto;" required> 
+                        <span> I declare that the information is true.</span>
+                    </div>
+
+                    <button class="btn-gov" type="submit" id="submitBtn" style="width:100%; font-size: 18px; height: 55px;">
+                        <i class="fa-solid fa-stamp"></i> DIGITALLY SIGN & SUBMIT / सबमिट करें
+                    </button>
+                </form>
+            </section>
+
+            <!-- SECTION 2: TRACK STATUS -->
+            <section id="track-status" class="content-section hidden">
+                <h2 style="color:var(--primary); margin-bottom: 25px; border-bottom: 3px solid var(--gov-orange); padding-bottom: 10px;">
+                    Track Application Status / आवेदन की स्थिति
+                </h2>
+                <div style="display:flex; gap:10px; margin-bottom: 30px;">
+                    <input type="text" placeholder="Enter Case ID (e.g. NYA-MRT-4029) / केस आईडी दर्ज करें" style="flex:1;">
+                    <button class="btn-gov" style="width:auto; padding: 0 30px; margin:0;" onclick="document.getElementById('status-card').classList.remove('hidden')">
+                        SEARCH / खोजें
+                    </button>
+                </div>
+
+                <div id="status-card" class="hidden" style="background:#f8f9fa; border:1px solid #ddd; padding: 25px; border-radius:12px;">
+                    <h3 style="color:var(--primary); margin-bottom: 15px;">Case #NYA-4029-MRT</h3>
+                    <div class="timeline">
+                        <div class="t-step done"><div class="t-icon">✓</div>Filed / दर्ज</div>
+                        <div class="t-line active-line"></div>
+                        <div class="t-step ongoing"><div class="t-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>Verify / जांच</div>
+                        <div class="t-line"></div>
+                        <div class="t-step"><div class="t-icon"><i class="fa-solid fa-gavel"></i></div>Verdict / फैसला</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: AI HELP -->
+            <section id="ai-advice" class="content-section hidden">
+                <h2 style="color:var(--primary); margin-bottom: 25px; border-bottom: 3px solid var(--gov-orange); padding-bottom: 10px;">
+                    <i class="fa-solid fa-brain"></i> Ask NyayaAI / एआई से पूछें
+                </h2>
+                <div id="chatBox" style="background:#f0f4f8; height: 250px; border-radius: 10px; padding: 20px; overflow-y: auto; border: 1px solid #d1d9e6;">
+                    <p style="background:white; padding:10px; border-radius: 10px; width: fit-content; border: 1px solid #eee; font-size: 14px;">
+                        <b>NyayaAI:</b> Hello PRATYAKSH! Ask Anything About Indian Law/ नमस्ते, आप कानून से जुड़ा कुछ भी पूछ सकते हैं।
+                    </p>
+                </div>
+                <div style="display:flex; gap:10px; margin-top: 15px;">
+                    <input type="text" placeholder="Type query / सवाल लिखें..." style="flex:1;">
+                    <button class="btn-gov" style="width: auto; padding: 0 25px; margin:0;"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- BACKEND INTEGRATION SCRIPT -->
+    <script>
+        // Tab Switcher Helper (if not in script.js)
+        function switchSection(sectionId, element) {
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            if(element) element.classList.add('active');
+        }
+
+        // Live Clock logic
+        function updateClock() {
+            const now = new Date();
+            const clock = document.getElementById('liveClock');
+            if(clock) clock.innerText = now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Form Submission to Node.js Backend
+        document.getElementById('caseForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SUBMITTING...';
+
+            const payload = {
+                fullName: document.getElementById('fullName').value.trim(),
+                mobile: document.getElementById('mobile').value.trim(),
+                idType: document.getElementById('idType').value,
+                category: document.getElementById('category').value,
+                description: document.getElementById('description').value.trim()
+            };
+
+            try {
+                const response = await fetch('http://localhost:5000/api/cases/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(`✅ CASE FILED SUCCESSFULLY!\n\nYour Case ID: ${data.caseId}\n\nThis case has been synced live with MongoDB Atlas.`);
+                    document.getElementById('caseForm').reset();
+                } else {
+                    alert('❌ Registration Failed: ' + (data.message || 'Please check form details.'));
+                }
+            } catch (error) {
+                console.error('Submission Error:', error);
+                alert('❌ Server Error! Check if `node server.js` is running on Port 5000.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-stamp"></i> DIGITALLY SIGN & SUBMIT / सबमिट करें';
+            }
+        });
+    </script>
+</body>
+</html>
