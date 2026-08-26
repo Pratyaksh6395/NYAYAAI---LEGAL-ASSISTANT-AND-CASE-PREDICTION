@@ -1,0 +1,28 @@
+# Environment variables and secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Uploaded Evidence and Storage
+uploads/
+instance/
+
+# Logs
+*.log
+
+# Other projects in scratch
+phishguard-ai/
+bharatmedguard-backend/
+bharatmedguard-frontend/

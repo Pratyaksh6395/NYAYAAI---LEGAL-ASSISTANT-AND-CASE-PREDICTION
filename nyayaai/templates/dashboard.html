@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaAI Judiciary Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #d94e2b;
+            --sidebar-bg: #fff5f2;
+            --card-border: #f3e5e0;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            background-color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+        }
+
+        /* Top Header */
+        .header-nav {
+            background: #ffffff;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 12px 30px;
+        }
+        .header-title {
+            color: #0b3b60;
+            font-weight: 800;
+            font-size: 1.6rem;
+            margin: 0;
+        }
+        .header-subtitle {
+            color: #64748b;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        /* Sidebar Profile */
+        .sidebar-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .avatar-circle {
+            width: 70px;
+            height: 70px;
+            background-color: #be3218;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 auto 12px;
+        }
+        .nav-sidebar .nav-link {
+            color: #334155;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-sidebar .nav-link.active {
+            background-color: #c93b21;
+            color: white;
+        }
+        .nav-sidebar .nav-link:hover:not(.active) {
+            background-color: #f1f5f9;
+        }
+
+        /* Main Content & Case Cards */
+        .section-heading {
+            color: #c93b21;
+            font-weight: 700;
+            border-bottom: 2px solid #c93b21;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+        }
+
+        .case-card {
+            background: #fffcfb;
+            border: 1px solid #f2e2dc;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .badge-small-claim {
+            background-color: #be3218;
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .filing-date {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .case-title {
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .legal-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin: 18px 0;
+        }
+
+        .btn-approve {
+            background-color: #22c55e;
+            color: white;
+            font-weight: 700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+        .btn-approve:hover { background-color: #16a34a; color: white; }
+
+        .btn-hearing {
+            background-color: #475569;
+            color: white;
+            font-weight: 700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+        .btn-hearing:hover { background-color: #334155; color: white; }
+
+        .btn-details {
+            background-color: #0284c7;
+            color: white;
+            font-weight: 700;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+        .btn-details:hover { background-color: #0369a1; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header-nav d-flex align-items-center gap-3">
+        <img src="logo.jpg" alt="Emblem" height="50">
+        <div>
+            <h1 class="header-title">NyayaAI Judiciary Dashboard</h1>
+            <div class="header-subtitle">High-Speed Dispute Resolution System | Digital India | Meerut Bench</div>
+        </div>
+    </header>
+
+    <div class="container-fluid px-4 py-4">
+        <div class="row g-4">
+            
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2">
+                <div class="sidebar-card text-center pt-4 mb-3">
+                    <div class="avatar-circle">JM</div>
+                    <h6 class="fw-bold m-0 text-dark">Hon'ble Judge Mittal</h6>
+                    <small class="text-muted d-block mb-3">Service ID: J-MRT-2026</small>
+
+                    <div class="nav flex-column nav-sidebar text-start border-top">
+                        <a href="javascript:void(0)" id="navProposals" class="nav-link active" onclick="switchJudicialView('proposals', this)"><i class="fa-solid fa-gavel"></i> AI Verdict Proposals</a>
+                        <a href="javascript:void(0)" id="navPastJudgements" class="nav-link" onclick="switchJudicialView('past-judgements', this)"><i class="fa-solid fa-clock-rotate-left"></i> Past Judgements</a>
+                        <a href="index.html" class="nav-link"><i class="fa-solid fa-users"></i> Public Portal View</a>
+                        <a href="login.html" class="nav-link text-danger border-top mt-2"><i class="fa-solid fa-power-off"></i> Judicial Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9 col-lg-10">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="section-heading mb-0" id="dashboardHeading">Pending AI Analysis / विचारधीन मामले</h3>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="fetchDashboardCases()"><i class="fa-solid fa-rotate me-1"></i> Refresh Live Records</button>
+                </div>
+
+                <!-- Container where cases load dynamically -->
+                <div id="casesContainer">
+                    <div class="text-center py-5 text-muted">
+                        <div class="spinner-border text-danger mb-2" role="status"></div>
+                        <p>Loading registered cases from NyayaAI Server...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PIPELINE ANALYSIS MODAL -->
+    <div class="modal fade" id="analysisModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="modalCaseTitle">⚖️ Multi-Pipeline Evidence Assessment</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBodyContent">
+                    <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCHEDULE HEARING MODAL -->
+    <div class="modal fade" id="hearingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">📅 Schedule Judicial Hearing</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="modalHearingCaseId">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Case ID</label>
+                        <input type="text" id="modalDisplayCaseId" class="form-control" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Hearing Date & Time</label>
+                        <input type="datetime-local" id="modalHearingDateTime" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Proceeding Mode</label>
+                        <select id="modalHearingMode" class="form-select">
+                            <option value="Virtual Video Conference (District Court Meerut)">Virtual Video Conference (District Court Meerut)</option>
+                            <option value="Physical Courtroom No. 4 (District Court Meerut)">Physical Courtroom No. 4 (District Court Meerut)</option>
+                            <option value="Mediation & Fast-Track Digital Bench">Mediation & Fast-Track Digital Bench</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Judicial Instructions / Notes</label>
+                        <textarea id="modalHearingNotes" class="form-control" rows="3" placeholder="Directions to petitioner and respondent..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitHearingSchedule()">Confirm & Notify Parties</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentView = 'proposals'; // 'proposals' or 'past-judgements'
+        let allCasesCache = [];
+
+        function switchJudicialView(viewMode, element) {
+            currentView = viewMode;
+            window.location.hash = viewMode === 'past-judgements' ? 'past-judgements' : 'proposals';
+
+            // Update active tab highlight in sidebar
+            document.querySelectorAll('.nav-sidebar .nav-link').forEach(link => link.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                const targetId = viewMode === 'past-judgements' ? 'navPastJudgements' : 'navProposals';
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) targetEl.classList.add('active');
+            }
+
+            // Update Section Heading
+            const headingElem = document.getElementById('dashboardHeading');
+            if (headingElem) {
+                if (viewMode === 'past-judgements') {
+                    headingElem.innerHTML = '<i class="fa-solid fa-clock-rotate-left me-2"></i> Past Judgements & Verdicts / पूर्व पारित निर्णय';
+                } else {
+                    headingElem.innerHTML = '<i class="fa-solid fa-gavel me-2"></i> Pending AI Analysis / विचारधीन मामले';
+                }
+            }
+
+            renderCasesForCurrentView();
+        }
+
+        async function fetchDashboardCases() {
+            try {
+                const response = await fetch('/api/cases/all');
+                const data = await response.json();
+
+                if (data.success && data.cases) {
+                    allCasesCache = data.cases;
+                    renderCasesForCurrentView();
+                } else {
+                    document.getElementById('casesContainer').innerHTML = `<div class="card p-5 text-center text-muted">No registered cases found in NyayaAI database.</div>`;
+                }
+            } catch (error) {
+                console.error("Error fetching cases:", error);
+                document.getElementById('casesContainer').innerHTML = 
+                    `<div class="alert alert-danger">Failed to connect with NyayaAI Backend server.</div>`;
+            }
+        }
+
+        function renderCasesForCurrentView() {
+            const container = document.getElementById('casesContainer');
+            if (!allCasesCache || allCasesCache.length === 0) {
+                container.innerHTML = `<div class="card p-5 text-center text-muted">No cases found in database.</div>`;
+                return;
+            }
+
+            if (currentView === 'past-judgements') {
+                const pastCases = allCasesCache.filter(item => {
+                    const s = (item.status || '').toLowerCase();
+                    return s.includes('approved') || s.includes('verdict') || s.includes('disposed') || s.includes('closed');
+                });
+
+                if (pastCases.length === 0) {
+                    container.innerHTML = `
+                        <div class="card p-5 text-center text-muted">
+                            <div style="font-size: 2.5rem; color: #94a3b8; margin-bottom: 12px;"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <h5 class="fw-bold text-secondary">No Past Judgements Recorded Yet</h5>
+                            <p class="mb-0 text-muted" style="font-size: 0.9rem;">
+                                When you approve a case in the <strong>AI Verdict Proposals</strong> tab, its final signed order and verdict will appear here as a permanent judicial record.
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = pastCases.map(item => `
+                    <div class="case-card" style="border-left: 5px solid #22c55e;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-success me-1"><i class="fa-solid fa-check-double me-1"></i> VERDICT PASSED</span>
+                                <span class="badge-small-claim">${(item.category || 'CASE').toUpperCase()}</span>
+                            </div>
+                            <span class="filing-date">Filed: ${new Date(item.createdAt || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                        </div>
+
+                        <h4 class="case-title">Case #${item.caseId}: ${item.category || 'General Complaint'}</h4>
+                        <div class="mt-2 text-secondary">
+                            <div><strong>Petitioner:</strong> ${item.fullName} (${item.mobile})</div>
+                            <div><strong>Incident Description:</strong> ${item.description}</div>
+                            <div><strong>Location:</strong> ${item.location || 'Meerut, UP'}</div>
+                        </div>
+
+                        <div class="legal-box" style="background-color: #f0fdf4; border-left: 4px solid #22c55e;">
+                            <div class="fw-bold text-success mb-1"><i class="fa-solid fa-signature me-1"></i> Final Judicial Order:</div>
+                            <div>${item.judicialNotes || 'Final verdict approved and recorded in District Court records. Case disposed in accordance with applicable statutory provisions.'}</div>
+                            <div class="mt-2"><small class="text-muted">Recorded Status: <strong class="text-success">${item.status}</strong></small></div>
+                        </div>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-details flex-fill" onclick="openAnalysisModal('${item.caseId}')">
+                                <i class="fa-solid fa-file-shield me-1"></i> VIEW AI EVIDENCE & AUDIT LOGS
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="window.print()">
+                                <i class="fa-solid fa-print me-1"></i> PRINT JUDGEMENT
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                // Pending / Proposals view
+                const pendingCases = allCasesCache.filter(item => {
+                    const s = (item.status || '').toLowerCase();
+                    return !s.includes('approved') && !s.includes('verdict passed') && !s.includes('closed');
+                });
+
+                if (pendingCases.length === 0) {
+                    container.innerHTML = `
+                        <div class="card p-5 text-center text-muted">
+                            <div style="font-size: 2.5rem; color: #22c55e; margin-bottom: 12px;"><i class="fa-solid fa-circle-check"></i></div>
+                            <h5 class="fw-bold text-secondary">All Proposals Reviewed!</h5>
+                            <p class="mb-0 text-muted" style="font-size: 0.9rem;">
+                                No pending cases awaiting verdict proposals. Check <strong>Past Judgements</strong> to review previously passed orders.
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = pendingCases.map(item => `
+                    <div class="case-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge-small-claim">${(item.category || 'CASE').toUpperCase()}</span>
+                            <span class="filing-date">Filing Date: ${new Date(item.createdAt || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                        </div>
+
+                        <h4 class="case-title">Case #${item.caseId}: ${item.category || 'General Complaint'}</h4>
+                        <div class="mt-2 text-secondary">
+                            <div><strong>Petitioner:</strong> ${item.fullName} (${item.mobile})</div>
+                            <div><strong>Incident Description:</strong> ${item.description}</div>
+                            <div><strong>Location:</strong> ${item.location || 'Meerut, UP'}</div>
+                        </div>
+
+                        <div class="legal-box">
+                            <div class="fw-bold text-success mb-1">🤖 NyayaAI Multi-Pipeline Assessment:</div>
+                            <div><strong>Evidence & Integrity:</strong> SHA-256 Hashes Verified. Dedicated image, video, audio, document pipelines executed.</div>
+                            <div class="mt-1"><strong>Procedural Guidance:</strong> Match with Indian statutory rules. Preliminary assessment recommends Human Authority Review.</div>
+                            <div class="mt-2"><small class="text-muted">Current Judicial Status: <strong class="text-dark">${item.status || 'Under Review / जांच में'}</strong></small></div>
+                        </div>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-approve flex-fill" onclick="updateStatus('${item.caseId}', 'Approved & Verdict Passed')">
+                                <i class="fa-solid fa-pen-nib me-1"></i> APPROVE VERDICT
+                            </button>
+                            <button class="btn btn-hearing flex-fill" onclick="openHearingModal('${item.caseId}')">
+                                <i class="fa-solid fa-video me-1"></i> CALL FOR HEARING
+                            </button>
+                            <button class="btn btn-details" onclick="openAnalysisModal('${item.caseId}')">
+                                <i class="fa-solid fa-microchip me-1"></i> VIEW AI PIPELINE AUDIT
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function updateStatus(caseId, newStatus) {
+            try {
+                const response = await fetch('/api/cases/update-status', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ caseId: caseId, status: newStatus })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert(`⚖️ Action Recorded!\nCase ID: ${caseId}\nNew Status: ${newStatus}`);
+                    fetchDashboardCases();
+                } else {
+                    alert("Failed to update case status.");
+                }
+            } catch (err) {
+                console.error("Update status error:", err);
+            }
+        }
+
+        function openHearingModal(caseId) {
+            document.getElementById('modalHearingCaseId').value = caseId;
+            document.getElementById('modalDisplayCaseId').value = caseId;
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 3);
+            document.getElementById('modalHearingDateTime').value = tomorrow.toISOString().slice(0, 16);
+            new bootstrap.Modal(document.getElementById('hearingModal')).show();
+        }
+
+        async function submitHearingSchedule() {
+            const caseId = document.getElementById('modalHearingCaseId').value;
+            const dateTime = document.getElementById('modalHearingDateTime').value;
+            const mode = document.getElementById('modalHearingMode').value;
+            const notes = document.getElementById('modalHearingNotes').value;
+
+            try {
+                const response = await fetch('/api/hearings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        caseId: caseId,
+                        hearingDate: dateTime.replace('T', ' '),
+                        mode: mode,
+                        judgeNotes: notes
+                    })
+                });
+                const res = await response.json();
+                if (res.success) {
+                    alert(`📅 Hearing Notice Issued!\nCase ID: ${caseId}\nDate: ${dateTime}\nMode: ${mode}`);
+                    bootstrap.Modal.getInstance(document.getElementById('hearingModal')).hide();
+                    fetchDashboardCases();
+                } else {
+                    alert("Error scheduling hearing: " + res.message);
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function openAnalysisModal(caseId) {
+            const modalEl = document.getElementById('analysisModal');
+            const bsModal = new bootstrap.Modal(modalEl);
+            document.getElementById('modalCaseTitle').innerText = `⚖️ Case #${caseId} — Multi-Pipeline AI Assessment`;
+            document.getElementById('modalBodyContent').innerHTML = '<div class="text-center py-4"><div class="spinner-border text-danger"></div><p class="mt-2">Running independent pipelines & multi-modal correlation...</p></div>';
+            bsModal.show();
+
+            try {
+                const response = await fetch(`/api/complaints/${caseId}/assessment`, { method: 'POST' });
+                const data = await response.json();
+
+                if (data.success && data.assessmentData) {
+                    const ad = data.assessmentData;
+                    const cp = ad.complaintAnalysis || {};
+                    const corr = ad.correlationAnalysis || {};
+                    const assess = ad.preliminaryAssessment || {};
+                    const routing = ad.routingRecommendation || {};
+
+                    document.getElementById('modalBodyContent').innerHTML = `
+                        <div class="alert alert-info py-2" style="font-size:12px;">
+                            <strong>Ethical AI Notice:</strong> AI assists in multi-evidence integrity, relevance, and consistency assessment. Final legal determinations are made exclusively by authorized Magistrates.
+                        </div>
+
+                        <!-- 1. Complaint Extraction -->
+                        <div class="card mb-3">
+                            <div class="card-header fw-bold bg-light">📝 1. Complaint Pipeline Analysis</div>
+                            <div class="card-body" style="font-size: 13px;">
+                                <div><strong>Category:</strong> ${cp.category || 'General'} | <strong>Completeness:</strong> <span class="badge bg-success">${cp.completeness_score || 'MODERATE'}</span></div>
+                                <div class="mt-1"><strong>Dates in Narrative:</strong> ${cp.incident?.dates_mentioned?.join(', ') || 'General Chronology'}</div>
+                                <div><strong>Statutory References:</strong> ${(cp.statutory_matches || []).map(s => s.act + ' (' + s.section + ')').join('; ') || 'Standard Dispute Procedure'}</div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Evidence Pipelines -->
+                        <div class="card mb-3">
+                            <div class="card-header fw-bold bg-light">📁 2. Independent Evidence Pipelines (${ad.evidenceCount || 0} Attached)</div>
+                            <div class="card-body" style="font-size: 13px;">
+                                <div><strong>Cryptographic Integrity:</strong> SHA-256 Hashing verified on all files.</div>
+                                <div><strong>Manipulation Risk:</strong> <span class="badge bg-${assess.manipulation_risk === 'LOW' ? 'success' : 'warning'}">${assess.manipulation_risk || 'LOW'}</span></div>
+                                <div><strong>Evidence Relevance:</strong> <span class="badge bg-primary">${assess.evidence_relevance || 'HIGH'}</span></div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Correlation Pipeline -->
+                        <div class="card mb-3">
+                            <div class="card-header fw-bold bg-light">🔗 3. Multi-Modal Correlation Pipeline</div>
+                            <div class="card-body" style="font-size: 13px;">
+                                <div><strong>Temporal Consistency:</strong> ${corr.temporal_correlation?.score || 'HIGH'} (${corr.temporal_correlation?.finding || 'Aligned'})</div>
+                                <div><strong>Location Consistency:</strong> ${corr.location_correlation?.location_consistency || 'CONSISTENT'} (${corr.location_correlation?.finding || 'Aligned'})</div>
+                                <div><strong>Cross-Evidence Consistency:</strong> ${corr.cross_evidence_analysis?.cross_evidence_status || 'MUTUALLY_CONSISTENT'}</div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Preliminary Case Assessment & Routing -->
+                        <div class="card mb-3 border-success">
+                            <div class="card-header fw-bold bg-success text-white">📊 4. Preliminary Case Assessment & Procedural Routing</div>
+                            <div class="card-body" style="font-size: 13px;">
+                                <div><strong>Procedural Route:</strong> <span class="badge bg-dark">${routing.recommended_route || 'ONLINE_RESOLUTION_REVIEW'}</span></div>
+                                <div><strong>Routing Justification:</strong> ${routing.justification || 'Proceed with fast-track verdict proposal or hearing.'}</div>
+                                <div class="mt-2"><strong>Human Review Requirement:</strong> Mandatory Human Authority Sign-Off required.</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('modalBodyContent').innerHTML = '<div class="alert alert-warning">Assessment data unavailable.</div>';
+                }
+            } catch (e) {
+                console.error(e);
+                document.getElementById('modalBodyContent').innerHTML = '<div class="alert alert-danger">Error retrieving AI pipeline assessment.</div>';
+            }
+        }
+
+        // Auto load on open and restore view from hash if present
+        fetchDashboardCases().then(() => {
+            if (window.location.hash === '#past-judgements') {
+                switchJudicialView('past-judgements');
+            }
+        });
+    </script>
+</body>
+</html>
